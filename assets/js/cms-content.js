@@ -1,10 +1,8 @@
 import { client, configured, readAll, collections, imageUrl } from './cms-client.js?v=20260915-security';
-// Keep the original decorative HTML as the empty-state template, never as CMS data.
 const reviewPlaceholder = document.querySelector('.reviews__track .review-placeholder[aria-hidden="true"]')?.cloneNode(true);
 const node = (tag, cls, text) => { const el = document.createElement(tag); el.className = cls; if (text) el.textContent = text; return el; };
 function photo(path, name, cls) {
   const img = node('img', cls); img.src = imageUrl(path); img.alt = name; img.loading = 'lazy'; img.decoding = 'async';
-  // A failed individual upload must not collapse its reserved portrait space.
   img.addEventListener('error', () => { img.removeAttribute('src'); img.alt = `Фото: ${name}`; }, { once: true });
   return img;
 }
@@ -99,7 +97,6 @@ function teacherCarousel(track) {
   const resize = () => {
     if (disposed) return;
     const mobile = matchMedia('(max-width: 640px)').matches;
-    // Original desktop card: (1180px container - 38px gap) / 2.
     wrapper.classList.toggle('has-navigation', !mobile && track.children.length * 571 + (track.children.length - 1) * 38 > wrapper.clientWidth);
     const width = track.clientWidth;
     const cardWidth = mobile ? width : Math.min(571, width);
@@ -125,7 +122,6 @@ function teacherCarousel(track) {
   resize(); document.fonts.ready.then(resize);
   return () => { disposed = true; observer.disconnect(); window.removeEventListener('resize', resize); track.removeEventListener('scroll', state); track.removeEventListener('keydown', key); wrapper.replaceWith(track); track.removeAttribute('tabindex'); track.classList.remove('is-compact'); };
 }
-// Keep native touch scrolling; the first interaction hands control to the reader.
 function driftReviews(track, cards, desktop) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0, last = 0, position = 0, visible = false, manual = false;
@@ -134,7 +130,6 @@ function driftReviews(track, cards, desktop) {
     frame = 0;
     if (desktop.matches || reduced.matches || manual || !visible || document.hidden || cards.length < 2) { last = 0; return; }
     if (last) {
-      // Move the cards physically right, recycling an offscreen card at the left edge.
       if (position < 1) {
         const end = track.lastElementChild;
         const stride = end.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
@@ -143,8 +138,6 @@ function driftReviews(track, cards, desktop) {
       }
       position -= Math.min(time - last, 50) * 0.018;
       track.scrollLeft = position;
-      // Native scrolling may round to whole pixels. Preserve the fractional
-      // remainder in the compositor so slow motion stays smooth on every frame.
       const remainder = track.scrollLeft - position;
       cards.forEach(card => { card.style.translate = `${remainder}px 0`; });
     } else position = track.scrollLeft;
@@ -272,6 +265,6 @@ async function start() {
       } catch { target.dataset.cmsLoad = 'unavailable'; }
       finally { target.removeAttribute('aria-busy'); }
     }));
-  } catch { /* Keep the existing HTML when public configuration is missing or invalid. */ }
+  } catch {}
 }
 start();

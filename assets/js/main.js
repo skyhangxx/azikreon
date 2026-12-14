@@ -112,7 +112,6 @@ if (!prefersReducedMotion) {
     revealElements.forEach((element) => showElement(element, true));
   }
 
-  // Keyboard navigation must never land inside an invisible section.
   document.addEventListener('focusin', ({ target }) => {
     for (let element = target; element; element = element.parentElement) {
       if (revealElements.has(element)) showElement(element, true);
@@ -125,13 +124,11 @@ if (!prefersReducedMotion) {
   });
 }
 
-// Suspend decorative loops when the tab is hidden, resuming at the same frame.
 const syncMotionVisibility = () => {
   document.documentElement.classList.toggle('motion-paused', document.hidden);
 };
 document.addEventListener('visibilitychange', syncMotionVisibility);
 syncMotionVisibility();
-/* Loop the current review placeholders until real reviews are supplied. */
 (() => {
   const track = document.querySelector('.reviews__track');
   if (!track || track.children.length < 2) return;
@@ -204,7 +201,6 @@ syncMotionVisibility();
   }
 })();
 
-// Separate from the original falling petals: scroll gives this edge layer momentum.
 (() => {
   if (!document.querySelector('.petal-field')) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -239,7 +235,6 @@ syncMotionVisibility();
     for (const p of petals) {
       const time = now / 1000 * p.rate + p.phase;
       p.vx += (Math.sin(time) * 12 * energy - p.x * .8 - p.vx * 2.4) * dt;
-      // Scroll direction drives vertical velocity; drag preserves a gentle coast.
       const targetSpeed = active ? direction * (24 + Math.abs(impulse) * .55) * p.rate : 0;
       p.vy += (targetSpeed - p.vy) * (active ? 5 : 1.8) * dt;
       p.x += p.vx * dt;

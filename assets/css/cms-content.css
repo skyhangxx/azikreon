@@ -1,4 +1,3 @@
-/* Extend the existing cards; preserve the surrounding section artwork. */
 .teachers .cms-teachers { position: relative; display: flex; width: 100%; max-width: 100%; gap: 38px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: 12px 28px; }
 .teachers .cms-teachers::-webkit-scrollbar { display: none; }
 .teachers .cms-teachers > .cms-teacher { flex: 0 0 var(--teacher-width, 100%); width: var(--teacher-width, 100%); scroll-snap-align: start; }

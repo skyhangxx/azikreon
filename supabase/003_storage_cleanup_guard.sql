@@ -1,5 +1,3 @@
--- Apply after 001/002. Preserve existing content, objects and bucket settings.
--- Enforce the cleanup registry and upload grace period even for direct API calls.
 begin;
 drop policy if exists cms_images_delete on storage.objects;
 create policy cms_images_delete on storage.objects for delete to authenticated

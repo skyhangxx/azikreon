@@ -1,6 +1,4 @@
-/* Shared Supabase adapter. CRM deliberately uses its existing, separate adapter. */
 const config = window.AKIZ_CMS_CONFIG || {};
-// Only locally authored validation messages may be displayed verbatim.
 export class CmsInputError extends Error {}
 export const BUCKET = 'cms-images';
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -84,7 +82,6 @@ export async function validateImage(file) {
 export async function uploadImage(api, kind, file, assertActive = () => {}) {
   const ext = await validateImage(file);
   const path = `${kind}/${crypto.randomUUID()}.${ext}`;
-  // Register first: interrupted uploads remain discoverable by the cleanup job.
   assertActive();
   unwrap(await api.from('cms_media').insert({ path }));
   assertActive();

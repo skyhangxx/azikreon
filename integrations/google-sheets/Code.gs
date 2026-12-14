@@ -1,4 +1,3 @@
-/* Paste into the spreadsheet's Extensions > Apps Script. Run setupCrm once. */
 const SPREADSHEET_ID = '1rI6Ikh9yRoxYC9z0cgRv06T4nJrNEdWR-CMY4Ly6J_M';
 const CRM_SHEET = 'Заявки AKIZ';
 const HEADERS = ['ID заявки', 'Дата получения', 'Статус', 'Имя', 'Телефон', 'Email', 'Telegram', 'Источник', 'Баллы', 'Уровень', 'ID результата', 'Группа', 'UTM source', 'UTM medium', 'UTM campaign', 'UTM term', 'UTM content', 'Страница', 'Согласие ПД', 'Соглашение', 'Оферта', 'Рассылка', 'Ответственный', 'Комментарий', 'Следующий контакт'];
@@ -31,7 +30,6 @@ function doGet() { return jsonReply({service: 'AKIZ CRM', version: 1}); }
 
 function cleanCell(value, limit) {
   const text = String(value == null ? '' : value).trim().slice(0, limit || 500);
-  // Treat visitor input as text, never as a spreadsheet formula.
   return /^[=+\-@\t\r\n]/.test(text) ? "'" + text : text;
 }
 
@@ -78,7 +76,6 @@ function doPost(event) {
     lock.waitLock(20000);
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(CRM_SHEET);
     if (!sheet || JSON.stringify(sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0]) !== JSON.stringify(HEADERS)) return jsonReply({ok: false, error: 'setup_required'});
-    // A retry after a lost response returns the same receipt instead of another row.
     if (sheet.getLastRow() > 1 && sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).createTextFinder(data.request_id).matchEntireCell(true).findNext()) {
       return jsonReply({ok: true, request_id: data.request_id, duplicate: true});
     }
@@ -94,7 +91,6 @@ function doPost(event) {
     cache.put(rateKey, String(recent + 1), 600);
     return jsonReply({ok: true, request_id: data.request_id});
   } catch (error) {
-    // Do not return or log personal details or internal spreadsheet errors.
     return jsonReply({ok: false, error: 'submission_failed'});
   } finally {
     if (lock.hasLock()) lock.releaseLock();

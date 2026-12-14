@@ -1,4 +1,3 @@
--- Apply in Supabase SQL Editor. Does NOT create an Auth user or administrator.
 begin;
 create schema if not exists cms_private;
 revoke all on schema cms_private from public, anon, authenticated;
@@ -92,15 +91,12 @@ using (bucket_id = 'cms-images' and (select public.cms_is_admin()));
 drop policy if exists cms_images_insert on storage.objects;
 create policy cms_images_insert on storage.objects for insert to authenticated
 with check (bucket_id = 'cms-images' and (select public.cms_is_admin()) and name ~ '^(teachers|reviews)/[a-f0-9-]+\.(jpg|png|webp)$');
--- Replacements always get a new path: overwriting existing images is unnecessary.
 drop policy if exists cms_images_delete on storage.objects;
 create policy cms_images_delete on storage.objects for delete to authenticated
 using (bucket_id = 'cms-images' and (select public.cms_is_admin())
   and not exists (select 1 from public.cms_teachers t where t.image_path = storage.objects.name)
   and not exists (select 1 from public.cms_reviews r where r.image_path = storage.objects.name));
 
--- One-hour grace period protects uploads in progress and ambiguous network responses.
--- Includes hidden records when checking references. Actual deletion uses Storage API.
 create or replace function public.cms_unused_media() returns table(path text)
 language sql stable security definer set search_path = '' as $$
   select m.path from public.cms_media m

@@ -180,7 +180,6 @@ $('#logout').onclick = async () => {
   loggingOut = true; lock();
   try { unwrap(await api.auth.signOut({ scope: 'local' })); lock(); loggingOut = false; status('Вы вышли из админ-панели.'); }
   catch {
-    // A failed remote logout must not leave a reusable local session or SDK state.
     sessionStorage.removeItem('akiz-cms-auth');
     window.location.reload();
   }

@@ -1,13 +1,8 @@
 'use strict';
-// Transcribed from О нас (5).zip: 11, 13-26 (questions), 27-42 (results).
-// correctAnswerId: determined by direct translation of each Korean prompt against its four
-// Russian options (all reference mockups show the linguistically correct option as "A").
-// Recommended groups use the four course names specified in the brief.
 window.AKIZ_TEST_CONFIG = {
   "questions": [
     {
       "id": "q1",
-      "reference": "11.png",
       "context": "Корейский друг пишет:",
       "korean": "지금 어디예요?",
       "text": "Что он хочет узнать?",
@@ -21,7 +16,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q2",
-      "reference": "13.png",
       "context": "В кафе сотрудник спрашивает:",
       "korean": "포장해 드릴까요?",
       "text": "Что вам предлагают?",
@@ -35,7 +29,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q3",
-      "reference": "14.png",
       "context": "Вы ждёте друга, и он пишет:",
       "korean": "길이 너무 막혀서 조금 늦을 것 같아요.",
       "text": "Что произошло?",
@@ -49,7 +42,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q4",
-      "reference": "15.png",
       "context": "За столом кореец спрашивает:",
       "korean": "매운 거 잘 먹어요?",
       "text": "Что он хочет узнать?",
@@ -63,7 +55,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q5",
-      "reference": "16.png",
       "context": "Преподаватель говорит:",
       "korean": "오늘 수업은 여기까지 할게요.",
       "text": "Что происходит?",
@@ -77,7 +68,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q6",
-      "reference": "17.png",
       "context": "Друг спрашивает:",
       "korean": "주말에 뭐 해요?",
       "text": "Что он хочет узнать?",
@@ -91,7 +81,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q7",
-      "reference": "18.png",
       "context": "Вам пишут:",
       "korean": "내일 시간 괜찮아요?",
       "text": "Какой ответ лучше всего подходит, если завтра после обеда вы свободны?",
@@ -105,7 +94,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q8",
-      "reference": "19.png",
       "context": "Вы приходите в популярное кафе. Друг говорит:",
       "korean": "생각보다 사람이 많네요.",
       "text": "Что он замечает?",
@@ -119,7 +107,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q9",
-      "reference": "20.png",
       "context": "После фильма друг говорит:",
       "korean": "기대 안 했는데 의외로 재미있었어요.",
       "text": "Как он оценивает фильм?",
@@ -133,7 +120,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q10",
-      "reference": "21.png",
       "context": "Перед встречей человек пишет:",
       "korean": "아무래도 오늘은 다음에 만나는 게 좋을 것 같아요.",
       "text": "Что он фактически предлагает?",
@@ -147,7 +133,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q11",
-      "reference": "22.png",
       "context": "Человек говорит:",
       "korean": "아직 결정한 건 아니지만 한국에서 일해 보고 싶어요.",
       "text": "Что точнее всего передаёт его мысль?",
@@ -161,7 +146,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q12",
-      "reference": "23.png",
       "context": "Друг говорит:",
       "korean": "요즘 일이 너무 많아서 정신이 없어요.",
       "text": "Какая реакция звучит наиболее естественно и поддерживающе?",
@@ -175,7 +159,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q13",
-      "reference": "24.png",
       "context": "Ученик говорит:",
       "korean": "한국어를 오래 공부했는데도 실제 대화에서는 아는 표현이 바로 안 떠올라요.",
       "text": "В чём его проблема?",
@@ -189,7 +172,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q14",
-      "reference": "25.png",
       "context": "Собеседник говорит:",
       "korean": "그 사람 말이 틀린 건 아닌데, 저는 조금 다르게 생각해요.",
       "text": "Какой оттенок у этой реплики?",
@@ -203,7 +185,6 @@ window.AKIZ_TEST_CONFIG = {
     },
     {
       "id": "q15",
-      "reference": "26.png",
       "context": "Человек рассказывает:",
       "korean": "처음에는 문법을 완벽하게 말하려고 해서 대화가 자주 끊겼어요.\n요즘은 틀리더라도 먼저 말하고 나중에 고치려고 해요.",
       "text": "Что изменилось в его подходе к разговору?",
@@ -255,23 +236,22 @@ window.AKIZ_TEST_CONFIG = {
       "score": 0,
       "id": "result_00",
       "image": "/assets/images/current/dial-0.webp",
-      "reference": "27.png",
       "description": "Вы в самом начале пути понимания корейского – и это нормально!\n\nВы только начинаете знакомиться с языком, и впереди у вас много интересного. Продолжайте, и совсем скоро вы увидите первые результаты!"
     },
-    { "score": 1, "id": "result_01", "image": "/assets/images/current/dial-1.webp", "reference": "28.png" },
-    { "score": 2, "id": "result_02", "image": "/assets/images/current/dial-2.webp", "reference": "29.png" },
-    { "score": 3, "id": "result_03", "image": "/assets/images/current/dial-3.webp", "reference": "30.png" },
-    { "score": 4, "id": "result_04", "image": "/assets/images/current/dial-4.webp", "reference": "31.png" },
-    { "score": 5, "id": "result_05", "image": "/assets/images/current/dial-5.webp", "reference": "32.png" },
-    { "score": 6, "id": "result_06", "image": "/assets/images/current/dial-6.webp", "reference": "33.png" },
-    { "score": 7, "id": "result_07", "image": "/assets/images/current/dial-7.webp", "reference": "34.png" },
-    { "score": 8, "id": "result_08", "image": "/assets/images/current/dial-8.webp", "reference": "35.png" },
-    { "score": 9, "id": "result_09", "image": "/assets/images/current/dial-9.webp", "reference": "36.png" },
-    { "score": 10, "id": "result_10", "image": "/assets/images/current/dial-10.webp", "reference": "37.png" },
-    { "score": 11, "id": "result_11", "image": "/assets/images/current/dial-11.webp", "reference": "38.png" },
-    { "score": 12, "id": "result_12", "image": "/assets/images/current/dial-12.webp", "reference": "39.png" },
-    { "score": 13, "id": "result_13", "image": "/assets/images/current/dial-13.webp", "reference": "40.png" },
-    { "score": 14, "id": "result_14", "image": "/assets/images/current/dial-14.webp", "reference": "41.png" },
-    { "score": 15, "id": "result_15", "image": "/assets/images/current/dial-15.webp", "reference": "42.png" }
+    { "score": 1, "id": "result_01", "image": "/assets/images/current/dial-1.webp" },
+    { "score": 2, "id": "result_02", "image": "/assets/images/current/dial-2.webp" },
+    { "score": 3, "id": "result_03", "image": "/assets/images/current/dial-3.webp" },
+    { "score": 4, "id": "result_04", "image": "/assets/images/current/dial-4.webp" },
+    { "score": 5, "id": "result_05", "image": "/assets/images/current/dial-5.webp" },
+    { "score": 6, "id": "result_06", "image": "/assets/images/current/dial-6.webp" },
+    { "score": 7, "id": "result_07", "image": "/assets/images/current/dial-7.webp" },
+    { "score": 8, "id": "result_08", "image": "/assets/images/current/dial-8.webp" },
+    { "score": 9, "id": "result_09", "image": "/assets/images/current/dial-9.webp" },
+    { "score": 10, "id": "result_10", "image": "/assets/images/current/dial-10.webp" },
+    { "score": 11, "id": "result_11", "image": "/assets/images/current/dial-11.webp" },
+    { "score": 12, "id": "result_12", "image": "/assets/images/current/dial-12.webp" },
+    { "score": 13, "id": "result_13", "image": "/assets/images/current/dial-13.webp" },
+    { "score": 14, "id": "result_14", "image": "/assets/images/current/dial-14.webp" },
+    { "score": 15, "id": "result_15", "image": "/assets/images/current/dial-15.webp" }
   ]
 };

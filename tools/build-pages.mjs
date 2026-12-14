@@ -1,4 +1,3 @@
-// Static deployment allowlist: never publish source documents, CRM scripts or previews.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 const root = await fs.realpath(process.cwd());
@@ -20,7 +19,6 @@ async function collect(directory, accepts) {
   for (const entry of await fs.readdir(path.join(root, directory), { withFileTypes: true })) {
     const relative = `${directory}/${entry.name}`;
     if (entry.isSymbolicLink() || entry.name.startsWith('.')) throw new Error(`Unsafe build input: ${relative}`);
-    if (relative === 'assets/vendor/README.md') continue; // Internal update instructions, not a runtime asset.
     if (entry.isDirectory()) await collect(relative, accepts);
     else if (entry.isFile() && accepts(relative, entry.name)) files.push(relative);
     else throw new Error(`File is not approved for publication: ${relative}`);
@@ -36,7 +34,6 @@ await collect('public', (file, name) => file === `public/${name}` && (publicFile
 for (const file of publicFiles) await fs.access(path.join(root, 'public', file));
 for (const file of files) await checkPath(file);
 if ((await fs.readFile(path.join(root, 'public/CNAME'), 'utf8')).trim() !== 'akizkorean.ru') throw new Error('Unexpected CNAME');
-// Check the resolved target before removing regenerable contents, preserving the deployment repository.
 if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new Error('Unexpected output directory');
 const existing = await fs.lstat(output).catch(error => { if (error.code !== 'ENOENT') throw error; });
 if (existing && (existing.isSymbolicLink() || !existing.isDirectory() || await fs.realpath(output) !== output)) throw new Error('Unsafe output directory');
@@ -47,7 +44,6 @@ for (const name of await fs.readdir(output)) {
   if (path.dirname(target) !== output) throw new Error('Unsafe cleanup target');
   await fs.rm(target, { recursive: true, force: true });
 }
-// Public files are collected last and keep their root URLs in the build.
 for (const file of files) {
   const destination = path.join(output, file.startsWith('public/') ? file.slice(7) : file);
   await fs.mkdir(path.dirname(destination), { recursive: true });

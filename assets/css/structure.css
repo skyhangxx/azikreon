@@ -2,12 +2,16 @@
 .site-header.is-scrolled { border: 0; box-shadow: none; }
 .site-header__inner { width: min(calc(100% - var(--page-pad) * 2), 1560px); min-height: 92px; height: auto; padding: 14px 28px; border-radius: 46px; background: #fbfbfb; box-shadow: 0 8px 28px rgb(23 58 94 / 8%); }
 .site-header .brand, .inner-header .brand { width: 180px; flex: 0 0 180px; }
-.brand__image { width: 142px; height: 49px; object-fit: contain; }
+.brand__image { display: block; width: auto; height: 66px; max-width: 100%; object-fit: contain; }
 .site-header__inner > .site-nav { position: static; margin-left: auto; }
 .site-header__inner .site-nav__list { position: absolute; left: 50%; transform: translateX(-50%); }
 .inner-page > main { flex: 1; overflow-x: clip; }
 .section.application { overflow-x: clip; }
 .site-footer__grid { overflow-wrap: anywhere; }
+.cookie-notice { position: fixed; z-index: 1000; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 20px; width: min(620px, calc(100vw - 32px)); padding: 18px 20px; border: 1px solid rgb(22 127 118 / 18%); border-radius: 20px; background: #fff; color: var(--navy); box-shadow: 0 12px 36px rgb(23 58 94 / 18%); }
+.cookie-notice[hidden] { display: none; }
+.cookie-notice p { margin: 0; font-size: 14px; line-height: 1.5; }
+.cookie-notice .button { flex: 0 0 auto; min-height: 44px; padding: 10px 18px; }
 .application__grid > .button { justify-self: center; align-self: center; }
 .application-page { padding: 56px 0 80px; }
 .application-page .lead-form { max-width: 460px; margin: 36px auto 0; }
@@ -28,11 +32,14 @@
 @media (max-width: 820px) {
   .site-header__inner { min-height: 76px; padding: 12px 18px; }
   .site-header .brand, .inner-header .brand { width: 150px; flex-basis: 150px; }
-  .brand__image { width: 142px; height: 49px; }
+  .brand__image { width: auto; height: 66px; max-width: 100%; }
   .site-nav { top: calc(100% + 8px); border-radius: 20px; background: var(--white); }
   .site-header__inner > .site-nav { position: absolute; margin-left: 0; }
   .site-header__inner .site-nav__list { position: static; transform: none; }
   .result-dial { width: min(100%, 420px); justify-self: center; }
+}
+@media (max-width: 600px) {
+  .cookie-notice { right: 12px; bottom: 12px; flex-direction: column; align-items: stretch; gap: 12px; width: calc(100vw - 24px); padding: 16px; }
 }
 @media (max-width: 600px) {
   .test-controls { gap: 12px; }

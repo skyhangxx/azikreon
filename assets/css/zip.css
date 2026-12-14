@@ -9,7 +9,6 @@ body:has(.application-page) { background-color: #f9f4ed; }
 .site-nav__list { gap: 46px; }
 .site-nav__list a { color: #080808; font-size: 16px; }
 
-/* 8, 10, 12: shared footer. Missing legal texts are not replaced with fake links. */
 @media (max-width: 900px) {
 .site-footer { padding: 34px 0 28px; background: #167f76; color: white; }
 .site-footer__grid { grid-template-columns: 1fr 1.3fr 1fr; width: min(calc(100% - var(--page-pad) * 2),1040px); gap: 40px; }
@@ -70,7 +69,6 @@ body:has(.application-page) { background-color: #f9f4ed; }
 .application-form__privacy { text-align: center; font-size: 10px; color: #79869a; margin-top: -8px; }
 .application-page .form-status:empty, .application-page .form-error:empty { display: none; }
 
-/* 11, 13–26: editable question text and real radio controls. */
 .test-page { display: block; min-height: 650px; padding: 22px var(--page-pad) 128px; background: var(--zip-bg); overflow: visible; }
 .test-shell { width: min(100%,740px); margin: 0 auto; padding: 28px 26px 24px; border: 0; border-radius: 28px; background: #fcf9f5 url("../images/current/test-card-background.webp") center bottom / 100% 100% no-repeat; box-shadow: 0 12px 17px rgb(29 39 38 / 12%); overflow: visible; }
 .test-shell__sakura { display: none !important; }
@@ -115,7 +113,6 @@ body:has(.application-page) { background-color: #f9f4ed; }
 .result-copy > .button::before, .result-copy > .button::after { display: none; }
 .result-copy > .button > span { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #fff; color: #54c3b4; }
 
-/* 6: provided placeholders remain decorative, never presented as real reviews. */
 .reviews { background: var(--zip-bg); padding: 0 0 70px; overflow: hidden; }
 .reviews::before, .reviews > .decor-sun { display: none; }
 .reviews::after { content: ""; position: absolute; bottom: 0; left: 0; width: 418px; height: 86px; background: url("../images/current/reviews-waves.webp") left bottom / contain no-repeat; pointer-events: none; }
@@ -293,7 +290,6 @@ body:has(.application-page) { background-color: #f9f4ed; }
 body:has(.test-page),
 .test-page { background-color: #f4eee7; }
 
-/* Align the radio, answer letter and copy in consistent columns. */
 .test-page .answer-option { display: grid; grid-template-columns: 20px 28px minmax(0, 1fr); align-items: center; column-gap: 14px; text-align: left; }
 .test-page .answer-option input { margin: 0; justify-self: center; }
 .test-page .answer-option .answer-letter { align-self: center; margin: 0; }
@@ -338,7 +334,6 @@ body:has(.test-page) .site-header__inner {
   .result-section .result-copy > .button { font-size: 22px; }
 }
 
-/* More readable result copy. */
 .result-section .result-copy .result-copy__eyebrow { font-size: 34px; color: #000; font-weight: 800; }
 .result-section .result-copy__description { font-size: 22px; line-height: 1.5; color: #4d6264; font-weight: 500; }
 .result-section .result-copy__description p:first-child { font-weight: 600; color: #172f34; }
@@ -347,7 +342,6 @@ body:has(.test-page) .site-header__inner {
   .result-section .result-copy__description { font-size: 20px; }
 }
 
-/* Play once when result.js reveals the completed result. */
 @keyframes result-page-enter {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
