@@ -34,6 +34,8 @@ function validateLeadForm(form) {
 
 function makePayload(form) {
   const data = Object.fromEntries(new FormData(form).entries());
+  if (data.promo_code?.trim()) data.promo_code = data.promo_code.trim();
+  else delete data.promo_code;
   ['personal_data_consent', 'user_agreement_consent', 'offer_consent', 'marketing_consent'].forEach((name) => {
     data[name] = Boolean(form.elements[name]?.checked);
   });

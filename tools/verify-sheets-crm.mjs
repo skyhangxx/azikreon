@@ -32,6 +32,7 @@ assert.equal(rows.length, 0);
 for (const invalid of [
   null, [], {...base, request_id: ['test-request-00000001']},
   {...base, company: 'bot'}, {...base, company: {}},
+  {...base, promo_code: 123}, {...base, promo_code: 'x'.repeat(65)},
   {...base, telegram: {}}, {...base, telegram: 'x'.repeat(101)},
   {...base, utm_source: 'x'.repeat(501)}, {...base, page_url: 'x'.repeat(2001)},
   {...base, marketing_consent: 'true'}, {...base, unexpected: 'not allowed'},
@@ -55,8 +56,10 @@ assert.equal(flushes, 1);
 assert.equal(post(base).duplicate, true);
 assert.equal(rows.length, 1);
 assert.equal(context.cleanCell('=IMPORTXML("https://example.com")')[0], "'");
-assert.equal(post({...base, request_id: 'test-request-00000002', form_kind: 'home', source: 'website_direct', email: ''}).ok, true);
+assert.equal(post({...base, request_id: 'test-request-00000002', form_kind: 'home', source: 'website_direct', email: '', promo_code: ' AKIZ10 '}).ok, true);
 assert.equal(rows[1][8], '');
+assert.equal(rows[0][23], '');
+assert.equal(rows[1][23], 'Промокод: AKIZ10');
 for (const score of [4, 5, 8, 9, 12, 13, 15]) {
   const data = context.validateLead({...base, test_score: score});
   assert.equal(data.recommended_group, score <= 4 ? '첫걸음반' : score <= 8 ? '새싹반' : score <= 12 ? '레벨업반' : '자신감반');

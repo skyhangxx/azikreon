@@ -29,7 +29,7 @@
   <script src="/assets/js/test-config.js" defer></script>
   <script src="/assets/js/test-engine.js" defer></script>
   <script src="/assets/js/application.js" defer></script>
-  <script src="/assets/js/forms.js?v=20260915-security" defer></script>
+  <script src="/assets/js/forms.js?v=20261216-promo" defer></script>
   <link rel="stylesheet" href="/assets/css/mobile.css?v=20260910-sakura-restored">
 </head>
 <body class="inner-page">
@@ -46,6 +46,7 @@
         <div class="form-field"><label for="phone">Телефон <span aria-hidden="true">*</span></label><input placeholder="+7 (___) ___-__-__" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error" required><small id="phone-error" class="form-error" data-error-for="phone"></small></div>
         <div class="form-field"><label for="email">E-mail <span aria-hidden="true">*</span></label><input placeholder="example@mail.com" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required><small id="email-error" class="form-error" data-error-for="email"></small></div>
         <div class="form-field"><label for="telegram">Telegram <span class="optional">(необязательно)</span></label><input placeholder="@username" id="telegram" name="telegram" type="text"><small class="form-error" data-error-for="telegram"></small></div>
+        <div class="form-field form-field--wide"><label for="promo-code">Промокод <span class="optional">(необязательно)</span></label><input id="promo-code" name="promo_code" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Введите промокод"></div>
         <div class="honeypot" aria-hidden="true"><label for="company">Компания</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form-field--wide"><label class="check-field"><input name="personal_data_consent" type="checkbox" aria-describedby="personal-data-error" required><span>Я согласен(-на) на <a href="/personal-data/" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></span></label><small id="personal-data-error" class="form-error" data-error-for="personal_data_consent"></small></div>
         <div class="form-field--wide"><label class="check-field"><input name="user_agreement_consent" type="checkbox" aria-describedby="user-agreement-error" required><span>Я ознакомлен(а) и принимаю <a href="/agreement/" target="_blank" rel="noopener noreferrer">Пользовательское соглашение</a></span></label><small id="user-agreement-error" class="form-error" data-error-for="user_agreement_consent"></small></div>

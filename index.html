@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/assets/css/structure.css?v=20260913-layout">
   <script src="/assets/js/layout.js?v=20261214-cookie" defer></script>
   <script src="assets/js/main.js?v=20260915-security" defer></script>
-  <script src="assets/js/forms.js?v=20260915-security" defer></script>
+  <script src="assets/js/forms.js?v=20261216-promo" defer></script>
   <link rel="stylesheet" href="/assets/css/mobile.css?v=20260914-performance">
   <link rel="stylesheet" href="/assets/css/cms-content.css?v=17">
   <script src="/assets/js/cms-config.js?v=20260912-supabase" defer></script>
@@ -52,7 +52,7 @@
           <p class="hero__lead">Практика с носителями для уверенного общения</p>
           <div class="hero__actions">
             <a class="button button--primary button--large" href="/test" data-analytics="click_test_hero">Пройти тест <span aria-hidden="true">→</span></a>
-            <a class="button button--secondary" href="/application" data-application-source="website_direct" data-analytics="click_more_hero">Как проходят встречи</a>
+            <a class="button button--secondary" href="/application" data-application-source="website_direct" data-analytics="click_more_hero">Подробнее</a>
           </div>
         </div>
         <div class="hero__visual" role="img" aria-label="Преподаватель корейского языка за ноутбуком">
@@ -213,6 +213,7 @@
           <h3 id="application-form-title">Оставь заявку</h3>
           <div class="form-field"><label for="home-name">Имя</label><input id="home-name" name="name" type="text" autocomplete="name" aria-describedby="home-name-error" required><small id="home-name-error" class="form-error" data-error-for="name"></small></div>
           <div class="form-field"><label for="home-phone">Номер телефона*</label><input id="home-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="home-phone-error" required><small id="home-phone-error" class="form-error" data-error-for="phone"></small></div>
+          <div class="form-field form-field--wide"><label for="home-promo-code">Промокод <span class="optional">(необязательно)</span></label><input id="home-promo-code" name="promo_code" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Введите промокод"></div>
           <div class="honeypot" aria-hidden="true"><label for="home-company">Компания</label><input id="home-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="application__checks">
             <div><label class="check-field"><input name="personal_data_consent" type="checkbox" aria-describedby="home-personal-data-error" required><span>Я согласен(-на) на <a href="/personal-data/" target="_blank" rel="noopener noreferrer">обработку персональных данных</a></span></label><small id="home-personal-data-error" class="form-error" data-error-for="personal_data_consent"></small></div>

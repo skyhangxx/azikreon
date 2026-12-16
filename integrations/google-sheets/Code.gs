@@ -35,7 +35,7 @@ function cleanCell(value, limit) {
 
 function validateLead(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid_payload');
-  const textFields = { request_id: 80, name: 200, phone: 40, email: 254, telegram: 100, company: 200,
+  const textFields = { request_id: 80, name: 200, phone: 40, email: 254, telegram: 100, promo_code: 64, company: 200,
     form_kind: 20, source: 30, page_url: 2000, created_at: 40,
     test_level: 120, recommended_group: 120, result_id: 120,
     utm_source: 500, utm_medium: 500, utm_campaign: 500, utm_term: 500, utm_content: 500 };
@@ -85,7 +85,7 @@ function doPost(event) {
     if (recent >= 5) return jsonReply({ok: false, error: 'rate_limit'});
     const cell = key => cleanCell(data[key]);
     const yesNo = key => data[key] === true ? 'Да' : 'Нет';
-    const row = [data.request_id, new Date(), STATUSES[0], cell('name'), cell('phone'), cell('email'), cell('telegram'), cell('source'), data.test_score, cell('test_level'), cell('result_id'), cell('recommended_group'), cell('utm_source'), cell('utm_medium'), cell('utm_campaign'), cell('utm_term'), cell('utm_content'), cleanCell(data.page_url, 2000), yesNo('personal_data_consent'), yesNo('user_agreement_consent'), yesNo('offer_consent'), yesNo('marketing_consent'), '', '', ''];
+    const row = [data.request_id, new Date(), STATUSES[0], cell('name'), cell('phone'), cell('email'), cell('telegram'), cell('source'), data.test_score, cell('test_level'), cell('result_id'), cell('recommended_group'), cell('utm_source'), cell('utm_medium'), cell('utm_campaign'), cell('utm_term'), cell('utm_content'), cleanCell(data.page_url, 2000), yesNo('personal_data_consent'), yesNo('user_agreement_consent'), yesNo('offer_consent'), yesNo('marketing_consent'), '', data.promo_code?.trim() ? cleanCell('Промокод: ' + data.promo_code.trim()) : '', ''];
     sheet.appendRow(row);
     SpreadsheetApp.flush();
     cache.put(rateKey, String(recent + 1), 600);
