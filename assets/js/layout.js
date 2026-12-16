@@ -13,16 +13,16 @@
         <span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__line" aria-hidden="true"></span><span class="menu-toggle__label">Меню</span>
       </button>
       <nav class="site-nav" id="main-navigation" aria-label="Основная навигация" data-menu>
-        <ul class="site-nav__list"><li><a href="/#learning">Система обучения</a></li><li><a href="/#teachers">Носители</a></li><li><a href="/#reviews">Отзывы</a></li></ul>
+        <ul class="site-nav__list"><li><a href="/#learning">Методика</a></li><li><a href="/#teachers">Носители</a></li><li><a href="/#reviews">Отзывы</a></li></ul>
         ${home ? '<a class="button button--header" href="/application" data-application-source="website_direct" data-analytics="click_more_hero">Узнать больше</a>' : ''}
       </nav></div>`;
   });
   document.querySelectorAll('[data-shared-footer]').forEach((footer) => {
     footer.className = 'site-footer';
     footer.innerHTML = `<div class="container site-footer__grid">
-      <nav aria-label="Навигация в подвале"><h2>Навигация</h2><a href="/#learning">Система обучения</a><a href="/#teachers">Преподаватели-носители</a><a href="/#reviews">Отзывы</a></nav>
+      <nav aria-label="Навигация в подвале"><h2>Навигация</h2><a href="/#learning">Методика</a><a href="/#teachers">Преподаватели-носители</a><a href="/#reviews">Отзывы</a></nav>
       <div class="site-footer__legal"><h2>Документы</h2><a href="/privacy/">Политика конфиденциальности</a><a href="/personal-data/">Согласие на обработку персональных данных</a><a href="/agreement/">Пользовательское соглашение</a><a href="/offer/">Публичная оферта</a><a href="/rules/">Правила занятий</a></div>
-      <div class="site-footer__contact"><h2>Контакты</h2><a href="mailto:akizkoreanlinguasupport@gmail.com">akizkoreanlinguasupport@gmail.com</a></div>
+      <div class="site-footer__contact"><h2>Контакты</h2><a href="mailto:akiz-official@yandex.com">akiz-official@yandex.com</a></div>
       <div class="site-footer__details"><span><img src="/assets/images/footer-icon-business.webp" alt="" aria-hidden="true">ИП Золкина А. И.</span><span><img src="/assets/images/footer-icon-shield.webp" alt="" aria-hidden="true">ИНН 614331287097</span><span><img src="/assets/images/footer-icon-document.webp" alt="" aria-hidden="true">ОГРНИП 326930100006242</span></div>
     </div>`;
   });
